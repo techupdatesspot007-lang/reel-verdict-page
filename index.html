@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reel Verdict — Honest movie & show reviews</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0D10;
+    --bg-raised:#15181C;
+    --bg-row:#1B1F24;
+    --text:#F2F0EA;
+    --text-dim:#A8ACB3;
+    --accent:#E8A33D;
+    --accent-dim:#8A621F;
+    --border:rgba(242,240,234,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;}
+  a{color:inherit;text-decoration:none;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:1280px;margin:0 auto;padding:0 36px;}
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(11,13,16,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{display:flex;align-items:center;gap:32px;padding:16px 36px;max-width:1280px;margin:0 auto;}
+  .logo{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:22px;letter-spacing:0.5px;
+    display:flex;align-items:center;gap:8px;white-space:nowrap;
+  }
+  .logo .stamp{
+    width:28px;height:28px;border:2px solid var(--accent);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Oswald',sans-serif;font-size:13px;color:var(--accent);font-weight:600;
+    transform:rotate(-8deg);
+  }
+  nav{display:flex;gap:24px;font-size:14px;font-weight:500;color:var(--text-dim);}
+  nav a:hover{color:var(--text);}
+  .search-box{
+    margin-left:auto;display:flex;align-items:center;gap:8px;
+    background:var(--bg-raised);border:1px solid var(--border);
+    border-radius:6px;padding:9px 14px;flex:1;max-width:340px;
+  }
+  .search-box input{
+    background:none;border:none;outline:none;color:var(--text);font-size:14px;width:100%;font-family:'Inter',sans-serif;
+  }
+  .search-box input::placeholder{color:var(--text-dim);}
+  .search-box svg{flex-shrink:0;opacity:0.6;}
+
+  @media (max-width:860px){
+    nav{display:none;}
+    .header-inner{gap:16px;padding:14px 20px;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:560px;
+    display:flex;align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(11,13,16,0.2) 0%, rgba(11,13,16,0.55) 55%, var(--bg) 100%),
+      linear-gradient(90deg, rgba(11,13,16,0.95) 0%, rgba(11,13,16,0.35) 55%, rgba(11,13,16,0.1) 100%),
+      linear-gradient(120deg, #2b2118 0%, #1a1d22 55%, #0d1117 100%);
+    padding:120px 0 60px;
+  }
+  .hero-content{max-width:560px;}
+  .hero-eyebrow{
+    color:var(--accent);font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  .hero-title{
+    font-family:'Oswald',sans-serif;font-weight:700;font-size:54px;line-height:1.05;
+    margin-bottom:18px;letter-spacing:0.5px;
+  }
+  .hero-meta{display:flex;align-items:center;gap:14px;margin-bottom:18px;font-size:14px;color:var(--text-dim);}
+  .verdict-stamp{
+    display:inline-flex;align-items:center;justify-content:center;
+    border:2px solid var(--accent);color:var(--accent);
+    font-family:'Oswald',sans-serif;font-weight:600;font-size:13px;
+    padding:4px 10px;border-radius:4px;transform:rotate(-3deg);
+    text-transform:uppercase;letter-spacing:1px;
+  }
+  .hero-summary{font-size:16px;color:var(--text-dim);margin-bottom:28px;max-width:480px;}
+  .hero-actions{display:flex;gap:14px;}
+  .btn{
+    font-family:'Inter',sans-serif;font-weight:600;font-size:15px;
+    padding:13px 26px;border-radius:6px;border:none;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn-primary{background:var(--accent);color:#1A1300;}
+  .btn-primary:hover{background:#f2b556;}
+  .btn-ghost{background:rgba(242,240,234,0.1);color:var(--text);border:1px solid var(--border);}
+  .btn-ghost:hover{background:rgba(242,240,234,0.16);}
+
+  @media (max-width:640px){
+    .hero{min-height:460px;padding:100px 0 40px;}
+    .hero-title{font-size:36px;}
+  }
+
+  /* ---------- Rows ---------- */
+  .rows-section{padding:48px 0 80px;}
+  .row-block{margin-bottom:44px;}
+  .row-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:16px;
+  }
+  .row-title{font-family:'Oswald',sans-serif;font-size:20px;font-weight:600;letter-spacing:0.3px;}
+  .row-see-all{font-size:13px;color:var(--text-dim);font-weight:500;}
+  .row-see-all:hover{color:var(--accent);}
+
+  .row-scroll{
+    display:flex;gap:16px;overflow-x:auto;padding-bottom:8px;
+    scrollbar-width:none;
+  }
+  .row-scroll::-webkit-scrollbar{display:none;}
+
+  .card{
+    flex:0 0 200px;cursor:pointer;
+  }
+  .card-poster{
+    position:relative;border-radius:8px;overflow:hidden;
+    aspect-ratio:2/3;background:var(--bg-row);
+    border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;
+    transition:transform 0.15s ease;
+  }
+  .card:hover .card-poster{transform:translateY(-4px);border-color:var(--accent-dim);}
+  .card-poster-label{
+    font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;color:var(--text-dim);
+    text-align:center;padding:0 16px;
+  }
+  .card-rating{
+    position:absolute;top:8px;right:8px;
+    background:rgba(11,13,16,0.85);border:1.5px solid var(--accent);
+    color:var(--accent);font-family:'Oswald',sans-serif;font-weight:600;font-size:12px;
+    padding:3px 7px;border-radius:4px;transform:rotate(-6deg);
+  }
+  .card-title{font-size:14px;font-weight:500;margin-top:10px;}
+  .card-sub{font-size:12px;color:var(--text-dim);margin-top:2px;}
+
+  @media (max-width:640px){
+    .card{flex:0 0 140px;}
+    .wrap{padding:0 20px;}
+  }
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--border);padding:36px 0;color:var(--text-dim);font-size:13px;}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;}
+  .footer-links{display:flex;gap:20px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo"><span class="stamp">RV</span>Reel Verdict</div>
+    <nav>
+      <a href="#">Movies</a>
+      <a href="#">TV shows</a>
+      <a href="#">Top rated</a>
+      <a href="#">New reviews</a>
+    </nav>
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input type="text" placeholder="Search reviews, titles, genres...">
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Featured review</div>
+      <h1 class="hero-title">Replace this with your latest review title</h1>
+      <div class="hero-meta">
+        <span class="verdict-stamp">8.4 / 10</span>
+        <span>2026 · Sci-fi, drama</span>
+      </div>
+      <p class="hero-summary">A one or two sentence pull-quote summary of your review goes here. Keep it punchy — this is the line that gets someone to click through and read the full piece.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary">Read the review</button>
+        <button class="btn btn-ghost">Watch trailer</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rows-section">
+  <div class="wrap">
+
+    <div class="row-block">
+      <div class="row-head">
+        <div class="row-title">Recently reviewed</div>
+        <a class="row-see-all" href="#">See all</a>
+      </div>
+      <div class="row-scroll" id="row-recent"></div>
+    </div>
+
+    <div class="row-block">
+      <div class="row-head">
+        <div class="row-title">Top rated this month</div>
+        <a class="row-see-all" href="#">See all</a>
+      </div>
+      <div class="row-scroll" id="row-top"></div>
+    </div>
+
+    <div class="row-block">
+      <div class="row-head">
+        <div class="row-title">Binge-worthy TV</div>
+        <a class="row-see-all" href="#">See all</a>
+      </div>
+      <div class="row-scroll" id="row-tv"></div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>© 2026 Reel Verdict. Independent reviews, no studio money.</div>
+    <div class="footer-links">
+      <a href="#">About</a>
+      <a href="#">Contact</a>
+      <a href="#">RSS</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sample data — replace title, rating, year and genre with your real posts.
+  // poster: leave blank ("") to show a placeholder tile, or paste an image URL.
+  const sampleTitles = [
+    {title:"Title goes here", rating:"7.9", year:"2026", genre:"Drama", poster:""},
+    {title:"Title goes here", rating:"9.1", year:"2025", genre:"Thriller", poster:""},
+    {title:"Title goes here", rating:"6.5", year:"2026", genre:"Comedy", poster:""},
+    {title:"Title goes here", rating:"8.2", year:"2025", genre:"Action", poster:""},
+    {title:"Title goes here", rating:"7.0", year:"2026", genre:"Horror", poster:""},
+    {title:"Title goes here", rating:"8.8", year:"2025", genre:"Sci-fi", poster:""}
+  ];
+
+  function buildCard(item){
+    const card = document.createElement('a');
+    card.className = 'card';
+    card.href = '#';
+    card.innerHTML = `
+      <div class="card-poster">
+        ${item.poster ? `<img src="${item.poster}" alt="${item.title} poster" style="width:100%;height:100%;object-fit:cover;">` : `<span class="card-poster-label">${item.title}</span>`}
+        <div class="card-rating">${item.rating}</div>
+      </div>
+      <div class="card-title">${item.title}</div>
+      <div class="card-sub">${item.year} · ${item.genre}</div>
+    `;
+    return card;
+  }
+
+  function fillRow(id, items){
+    const row = document.getElementById(id);
+    items.forEach(item => row.appendChild(buildCard(item)));
+  }
+
+  fillRow('row-recent', sampleTitles);
+  fillRow('row-top', [...sampleTitles].reverse());
+  fillRow('row-tv', sampleTitles);
+</script>
+
+</body>
+</html>
